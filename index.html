@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V9 Student Food Orders</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<header>
+  <h1>V9 Eat N Joy</h1>
+  <p>Student Food Orders &middot; Multi Cuisine Restaurant</p>
+  <p id="timings" class="timings"></p>
+  <p id="openStatus" class="status"></p>
+  <nav>
+    <button id="tabOrder" class="tab active" onclick="showView('order')">Order Food</button>
+    <button id="tabOwner" class="tab" onclick="showView('owner')">Owner</button>
+  </nav>
+</header>
+
+<main id="viewOrder">
+  <section class="card">
+    <h2>Your details</h2>
+    <label>Name <input id="name" autocomplete="name" placeholder="Your name"></label>
+    <label>Phone (WhatsApp) <input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label>
+    <label>College / Area *
+      <select id="college"><option value="">-- Select college / area --</option></select>
+    </label>
+    <label>Hostel / Block / Village (optional) <input id="hostel" placeholder="e.g. Boys Hostel Block B"></label>
+  </section>
+
+  <section class="card">
+    <h2>Menu</h2>
+    <div id="menu"></div>
+  </section>
+
+  <section class="card" id="payCard">
+    <h2>Pay &amp; confirm</h2>
+    <div id="cartSummary">No items selected.</div>
+    <p class="total">Total: <span id="total">&#8377;0</span></p>
+    <img src="/upi-qr.png" alt="Restaurant UPI QR code" class="qr">
+    <p id="upiNote"></p>
+    <p>Pay to number: <b id="payNumber"></b></p>
+    <label>UPI UTR / Reference number after payment
+      <input id="utr" placeholder="e.g. 512345678901" autocomplete="off">
+    </label>
+    <button class="primary big" onclick="placeOrder()">Place Order &amp; Get Token</button>
+    <p id="orderMsg" class="msg"></p>
+    <div id="tokenBox" class="token" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Check my order</h2>
+    <label>Token number <input id="checkToken" inputmode="numeric"></label>
+    <label>Phone <input id="checkPhone" inputmode="numeric" maxlength="10"></label>
+    <button onclick="checkOrder()">Check</button>
+    <p id="checkMsg" class="msg"></p>
+  </section>
+</main>
+
+<main id="viewOwner" hidden>
+  <section class="card" id="loginCard">
+    <h2>Owner login</h2>
+    <label>PIN <input id="pin" type="password" inputmode="numeric" placeholder="Owner PIN"></label>
+    <button class="primary" onclick="ownerLogin()">Login</button>
+    <p id="loginMsg" class="msg"></p>
+  </section>
+
+  <div id="ownerPanel" hidden>
+    <section class="card">
+      <h2>Today orders</h2>
+      <div class="row">
+        <label>Filter by college / area
+          <select id="filterCollege" onchange="loadOwner()"><option value="">All locations</option></select>
+        </label>
+        <button onclick="loadOwner()">Refresh</button>
+      </div>
+      <div id="summary" class="summary"></div>
+      <h3>Kitchen list (total)</h3>
+      <div id="kitchen"></div>
+      <h3>Kitchen list by college / area</h3>
+      <div id="kitchenByCollege"></div>
+      <h3>Orders</h3>
+      <div id="orders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Settings (owner can edit everything)</h2>
+      <label>Orders
+        <select id="mode">
+          <option value="auto">Auto (by timings)</option>
+          <option value="open">Open now</option>
+          <option value="closed">Closed now</option>
+        </select>
+      </label>
+      <label>Order timings <input id="tOrder"></label>
+      <label>Token timings <input id="tToken"></label>
+      <label>Sunday order timings <input id="tSunday"></label>
+      <label>UPI / pay number <input id="sPayNumber" inputmode="numeric" maxlength="10"></label>
+      <label>UPI QR note <input id="sUpiNote"></label>
+      <h3>Locations (colleges &amp; village areas)</h3>
+      <div id="locEdit"></div>
+      <div class="row">
+        <select id="newLocType"><option>College</option><option>Village area</option><option>Hostel</option><option>Other</option></select>
+        <input id="newLocName" placeholder="New location name">
+        <button onclick="addLocation()">Add location</button>
+      </div>
+      <button class="primary" onclick="saveSettings()">Save settings</button>
+      <p id="settingsMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Menu edit</h2>
+      <div class="row">
+        <input id="newItemName" placeholder="New item name">
+        <input id="newItemCat" placeholder="Category">
+        <input id="newItemPrice" type="number" placeholder="Price" style="max-width:100px">
+        <button onclick="addItem()">Add item</button>
+      </div>
+      <div id="menuEdit"></div>
+    </section>
+  </div>
+</main>
+
+<footer><p>Only group members can place orders. Please order only items listed on this menu.</p></footer>
+<script src="/app.js"></script>
+</body></html>

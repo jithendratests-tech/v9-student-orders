@@ -1,0 +1,1 @@
+{"description":"V9 Eat N Joy student food ordering website - single Node server, JSON database, no paid services","engines":{"node":">=18"},"main":"server.js","name":"v9-student-food-orders","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
