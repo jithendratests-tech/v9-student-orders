@@ -1,95 +1,56 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V9 Eat N Joy — Order Biryani, Starters & More</title>
-<meta name="description" content="V9 Eat N Joy multi cuisine restaurant. Students order biryani, starters, curries, noodles and fried rice online and get a token.">
+<title>V9 Eat N Joy</title>
 <link rel="stylesheet" href="/style.css">
 </head><body>
-
-<nav class="topnav">
-  <a class="brand" href="/"><span class="logo">V9</span><span>Eat N Joy</span></a>
-  <div class="navlinks">
-    <a href="#popular">Popular</a><a href="#menuCard">Menu</a><a href="#checkCard">My Order</a>
-    <a class="navcart" href="#payCard">🛒 <span id="navCart">Cart</span></a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-shade"></div>
-  <div class="hero-inner">
-    <p class="hero-kicker">Multi Cuisine Restaurant · Student Food Orders</p>
-    <h1>Hot biryani.<br>Zero waiting in line.</h1>
-    <p class="tag">Order from your hostel, pay by UPI, walk in and pick up with your token.</p>
-    <p id="openStatus" class="status"></p>
-    <p id="timings" class="timings"></p>
-    <div class="hero-cta"><a href="#menuCard" class="cta">Order Food ↓</a><a href="#popular" class="cta ghost">See Popular</a></div>
-    <div class="steps"><span><b>1</b> Pick items</span><span><b>2</b> Pay by UPI QR</span><span><b>3</b> Get token</span></div>
-  </div>
+<header class="top">
+  <div class="brand"><span class="logo">V9</span><div><b>Eat N Joy</b><small id="openStatus"></small></div></div>
+  <button class="myorder" onclick="toggleCheck()">🎟 My Order</button>
 </header>
 
-<main>
-  <section id="popular" class="section">
-    <div class="sec-head"><h2>🔥 Popular right now</h2><p>Student favourites from the V9 kitchen</p></div>
-    <div id="popularRow" class="popular-row"><div class="skel pop-skel"></div><div class="skel pop-skel"></div><div class="skel pop-skel"></div></div>
-  </section>
+<section class="hero">
+  <img src="/img/hero-biryani.webp" alt="Chicken biryani">
+  <div class="hero-txt"><h1>Hot &amp; Fresh 🔥</h1><p id="timings"></p></div>
+</section>
 
-  <section class="card" id="detailsCard">
-    <h2>📍 Delivery details</h2>
-    <div class="grid2">
-      <label>Name <input id="name" autocomplete="name" placeholder="Your name"></label>
-      <label>Phone (WhatsApp) <input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label>
-      <label>College / Area *
-        <select id="college"><option value="">-- Select college / area --</option></select>
-      </label>
-      <label>Hostel / Block / Village (optional) <input id="hostel" placeholder="e.g. Boys Hostel Block B"></label>
-    </div>
-  </section>
+<div class="searchbar"><input id="search" placeholder="🔍  Search biryani, chicken, paneer…" oninput="renderMenu()">
+<button id="vegToggle" onclick="toggleVeg()">🟢 Veg</button></div>
 
-  <section class="section" id="menuCard">
-    <div class="sec-head"><h2>Explore the menu</h2><p>Tap <b>ADD +</b> to add. Pay exactly the total shown.</p></div>
-    <div class="menu-tools">
-      <input id="search" placeholder="🔍 Search biryani, chicken, paneer..." oninput="renderMenu()"><button id="vegToggle" class="veg-toggle" onclick="toggleVeg()" aria-pressed="false"><span class="dot veg"></span>Veg only</button>
-    </div>
-    <div id="chips" class="chips"></div>
-    <div id="menu"><div class="menu-grid"><div class="skel dish-skel"></div><div class="skel dish-skel"></div><div class="skel dish-skel"></div><div class="skel dish-skel"></div></div></div>
-  </section>
+<nav id="catCircles" class="cats"></nav>
 
-  <section class="card checkout" id="payCard">
-    <h2>🧾 Checkout</h2>
-    <div id="cartSummary">Your cart is empty. Add something tasty from the menu.</div>
-    <p class="total">To pay: <span id="total">&#8377;0</span></p>
-    <div class="pay-grid">
-      <div><img src="/upi-qr.png" alt="Restaurant UPI QR code" class="qr"><p id="upiNote" class="center"></p>
-      <p class="center">Pay to number: <b id="payNumber"></b></p></div>
-      <div>
-        <label>UPI UTR / Reference number after payment
-          <input id="utr" placeholder="e.g. 512345678901" autocomplete="off">
-        </label>
-        <button class="primary big" onclick="placeOrder()">Place Order &amp; Get Token →</button>
-        <p id="orderMsg" class="msg"></p>
-        <div id="tokenBox" class="token" hidden></div>
-      </div>
-    </div>
-  </section>
+<section><h2>⭐ Popular</h2><div id="popularRow" class="carousel"></div></section>
 
-  <section class="card" id="checkCard">
-    <h2>🎟 Check my order</h2>
-    <div class="grid2">
-      <label>Token number <input id="checkToken" inputmode="numeric"></label>
-      <label>Phone <input id="checkPhone" inputmode="numeric" maxlength="10"></label>
-    </div>
-    <button class="primary" onclick="checkOrder()">Check status</button>
-    <p id="checkMsg" class="msg"></p>
-  </section>
-</main>
+<main id="menu"></main>
 
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="cartBar" class="cart-hidden"><span id="cartBarText"></span><a href="#payCard">Checkout →</a></div>
+<section id="checkCard" class="sheet" hidden>
+  <h2>🎟 My Order</h2>
+  <input id="checkToken" inputmode="numeric" placeholder="Token number">
+  <input id="checkPhone" inputmode="numeric" maxlength="10" placeholder="Phone number">
+  <button class="primary" onclick="checkOrder()">Check</button>
+  <p id="checkMsg" class="msg"></p>
+</section>
 
-<footer>
-  <p><b>V9 Eat N Joy</b> · Multi Cuisine Restaurant</p>
-  <p>Only group members can place orders. Please order only items listed on this menu.<br>
-  Please don't call during token hours. If you haven't received your token, call only after 6:30 PM.</p>
-</footer>
+<div id="checkout" class="overlay" hidden>
+ <div class="sheet checkout-sheet">
+  <button class="close" onclick="closeCheckout()">✕</button>
+  <h2>Your Order</h2>
+  <div id="cartSummary"></div>
+  <p class="total">Total <span id="total">₹0</span></p>
+  <input id="name" placeholder="Your name" autocomplete="name">
+  <input id="phone" inputmode="numeric" maxlength="10" placeholder="Phone number">
+  <select id="college"><option value="">Select college / area</option></select>
+  <input id="hostel" placeholder="Hostel / block (optional)">
+  <img src="/upi-qr.png" alt="UPI QR" class="qr">
+  <p class="center"><span id="upiNote"></span> · <b id="payNumber"></b></p>
+  <input id="utr" placeholder="UPI UTR number after payment" autocomplete="off">
+  <button class="primary big" onclick="placeOrder()">Place Order →</button>
+  <p id="orderMsg" class="msg"></p>
+  <div id="tokenBox" class="token" hidden></div>
+ </div>
+</div>
+
+<div id="toast"></div>
+<button id="cartBar" class="cart-hidden" onclick="openCheckout()"><span id="cartBarText"></span><b>View Cart →</b></button>
 <script src="/app.js"></script>
 </body></html>
