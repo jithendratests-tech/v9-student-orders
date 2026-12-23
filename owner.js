@@ -11,9 +11,10 @@ async function loadMenu(){
   f.value=cur;
 }
 async function ownerLogin(){
-  const r=await fetch('/api/owner/login',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({pin:$('pin').value})});
-  const d=await r.json();
+  if(!$('pin').value.trim()){ $('loginMsg').textContent='❌ Enter PIN.'; return; }
+  let r,d; try{ r=await fetch('/api/owner/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({pin:$('pin').value})}); d=await r.json(); }
+  catch(e){ $('loginMsg').textContent='❌ Network problem. Try again.'; return; }
   if(!r.ok){ $('loginMsg').textContent='❌ '+d.error; return; }
   ownerToken=d.token; sessionStorage.setItem('ownerToken',ownerToken);
   $('loginMsg').textContent='✅ Logged in'; loadOwner();

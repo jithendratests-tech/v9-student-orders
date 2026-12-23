@@ -2,7 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>V9 Eat N Joy — Order Online</title>
-<link rel="stylesheet" href="/style.css?v=3">
+<meta name="description" content="V9 Eat N Joy student food orders. Order biryani, starters, curries, noodles and fried rice, pay by UPI QR and collect with your token.">
+<link rel="icon" href="/img/hero-biryani.webp">
+<link rel="stylesheet" href="/style.css?v=4">
 </head><body>
 <header class="topbar">
   <div class="wrap top-in">
@@ -49,8 +51,9 @@
   <input id="phone" inputmode="numeric" maxlength="10" placeholder="Phone number">
   <select id="college"><option value="">Select college / area</option></select>
   <input id="hostel" placeholder="Hostel / block (optional)">
-  <img src="/upi-qr.png" alt="UPI QR" class="qr">
-  <p class="center"><span id="upiNote"></span> · <b id="payNumber"></b></p>
+  <div class="qr-box"><img src="/upi-qr.png" alt="V9 Eat N Joy UPI QR code" class="qr" width="260" height="260"></div>
+  <p class="center"><span id="upiNote"></span></p>
+  <p class="center help">Payment / order queries: <a id="payNumber" href="tel:+917207552906">7207552906</a></p>
   <input id="utr" placeholder="UPI UTR number after payment" autocomplete="off">
   <button class="primary big" onclick="placeOrder()">Place Order →</button>
   <p id="orderMsg" class="msg"></p>
@@ -58,7 +61,29 @@
  </div>
 </div>
 
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><b class="foot-brand">V9 Eat N Joy</b><p>Multi cuisine restaurant · Student food orders</p>
+    <p>📞 Queries: <a href="tel:+917207552906">7207552906</a></p></div>
+    <div><b>Timings</b><p id="footTimings">Order 4:30 PM to 5:30 PM<br>Token 6:00 PM to 6:30 PM<br>Sunday orders: Saturday 10:00 PM to Sunday 10:00 AM</p></div>
+    <div><b>Quick links</b><p><a href="#menu">Menu</a> · <a href="#" onclick="toggleCheck();return false;">My Order</a><br><a href="#terms">Terms &amp; Conditions</a> · <a href="#privacy">Privacy</a></p></div>
+  </div>
+  <div class="wrap" id="terms">
+    <h3>Terms &amp; Conditions</h3>
+    <ul>
+      <li>Orders are accepted only during order timings shown above. Sunday afternoon orders are taken Saturday 10:00 PM to Sunday 10:00 AM.</li>
+      <li>Pay only via the UPI QR code shown at checkout and enter the correct UPI UTR / reference number. Payment is verified by the restaurant before the order is confirmed for token collection.</li>
+      <li>Collect your food with your token number during token time (6:00 PM to 6:30 PM). Please do not call during token hours; if you have not received your token, call after 6:30 PM.</li>
+      <li>Prices shown are the current menu prices. Items marked sold out cannot be ordered. The restaurant may change menu items and prices.</li>
+      <li>Cancellation and refund, if any, are decided by the restaurant. For any payment issue, call <a href="tel:+917207552906">7207552906</a> with your token number and UTR.</li>
+      <li>Please check your name, phone number, college / area and items before placing the order. Wrong phone number or UTR may delay your order.</li>
+    </ul>
+    <h3 id="privacy">Privacy</h3>
+    <p>We collect only your name, phone number, college / area, hostel (optional), order items and UPI UTR to prepare and hand over your order. We do not sell your details.</p>
+    <p class="copy">© V9 Eat N Joy · For queries call <a href="tel:+917207552906">7207552906</a></p>
+  </div>
+</footer>
 <div id="toast"></div>
 <button id="cartBar" class="cart-hidden" onclick="openCheckout()"><span id="cartBarText"></span><b>Checkout →</b></button>
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=4"></script>
 </body></html>

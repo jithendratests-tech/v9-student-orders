@@ -1,4 +1,4 @@
-let MENU=[],CART={},LOCATIONS=[],ACTIVE_CAT='All',VEG_ONLY=false;
+let MENU=[],CART={},LOCATIONS=[],ACTIVE_CAT='All',VEG_ONLY=false,TIMINGS={},PLACING=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'₹'+Number(n||0).toLocaleString('en-IN');
@@ -21,11 +21,13 @@ function closeCheckout(){$('checkout').hidden=true;document.body.style.overflow=
 $('checkout').addEventListener('click',e=>{if(e.target.id==='checkout')closeCheckout();});
 
 async function loadMenu(){
- const d=await(await fetch('/api/menu')).json();
+ let d; try{ d=await(await fetch('/api/menu')).json(); }catch(e){ $('menu').innerHTML='<p class="empty">Could not load menu. Please refresh or call 7207552906.</p>'; return; }
+ TIMINGS=d.timings||{};
  MENU=d.menu;LOCATIONS=d.locations||[];
  $('openStatus').textContent=d.open?'🟢 Open now':'🔴 Closed · '+d.timings.order;
  $('timings').textContent='Order '+d.timings.order+' · Token '+d.timings.token;
- $('payNumber').textContent=d.payNumber;$('upiNote').textContent=d.upiNote||'Pay via UPI QR';
+ $('payNumber').textContent=d.payNumber;$('payNumber').href='tel:+91'+d.payNumber;
+ $('footTimings').innerHTML='Order '+esc(d.timings.order)+'<br>Token '+esc(d.timings.token)+'<br>Sunday orders: '+esc(d.timings.sunday);$('upiNote').textContent=d.upiNote||'Pay via UPI QR';
  const sel=$('college');
  for(const t of[...new Set(LOCATIONS.map(l=>l.type))]){
   const g=document.createElement('optgroup');g.label=t;
@@ -83,18 +85,22 @@ function renderCart(){
  $('topCart').textContent=count?count+' · '+rs(cartTotal()):'Cart';
 }
 async function placeOrder(){
- $('orderMsg').textContent='Placing…';
+ if(PLACING)return;
+ if(!cartItems().length){$('orderMsg').textContent='❌ Your cart is empty. Add a dish first.';return;}
+ PLACING=true; $('orderMsg').textContent='Placing…';
  const body={name:$('name').value,phone:$('phone').value,college:$('college').value,hostel:$('hostel').value,utr:$('utr').value,items:cartItems()};
- const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const d=await r.json();
+ let r,d; try{ r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); d=await r.json(); }
+ catch(e){ PLACING=false; $('orderMsg').textContent='❌ Network problem. Please try again or call 7207552906.'; return; }
+ PLACING=false;
  if(!r.ok){$('orderMsg').textContent='❌ '+d.error;return;}
  $('orderMsg').textContent='✅ Order placed!';
  $('tokenBox').hidden=false;
- $('tokenBox').innerHTML='Your Token<b>'+d.token+'</b>'+esc(d.college)+' · '+rs(d.total)+'<br>Token time 6:00–6:30 PM';
+ $('tokenBox').innerHTML='Your Token<b>'+d.token+'</b>'+esc(d.college)+' · '+rs(d.total)+'<br>Token time '+esc(TIMINGS.token||'6:00 PM to 6:30 PM');
  CART={};$('utr').value='';renderPopular();renderMenu();
 }
 async function checkOrder(){
- const d=await(await fetch('/api/my-order?token='+$('checkToken').value+'&phone='+$('checkPhone').value)).json();
+ let d; try{ d=await(await fetch('/api/my-order?token='+encodeURIComponent($('checkToken').value)+'&phone='+encodeURIComponent($('checkPhone').value))).json(); }
+ catch(e){ $('checkMsg').textContent='❌ Network problem. Please try again.'; return; }
  $('checkMsg').innerHTML=d.error?'❌ '+esc(d.error):
   `Token ${d.token} · ${esc(d.college)}<br>${d.items.map(i=>esc(i.name)+' × '+i.qty).join(', ')}<br><b>${rs(d.total)}</b> · ${d.paymentVerified?'✅ Paid verified':'⏳ Payment checking'} · ${esc(d.status)}`;
 }
