@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>V9 Eat N Joy — Owner Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head><body class="owner-page">
+<nav class="topnav"><span class="brand"><span class="logo">V9</span><span>Eat N Joy · Owner</span></span>
+<div class="navlinks"><a href="/">Customer website ↗</a></div></nav>
+<main>
+  <section class="card login-card" id="loginCard">
+    <h2>🔐 Owner login</h2>
+    <p class="sub">Restaurant owner only. Enter your PIN to see today orders.</p>
+    <label>PIN <input id="pin" type="password" inputmode="numeric" placeholder="Owner PIN" onkeydown="if(event.key==='Enter')ownerLogin()"></label>
+    <button class="primary big" onclick="ownerLogin()">Login to dashboard</button>
+    <p id="loginMsg" class="msg"></p>
+  </section>
+
+  <div id="ownerPanel" hidden>
+    <section class="card">
+      <h2>Today orders</h2>
+      <div class="row">
+        <label>Filter by college / area
+          <select id="filterCollege" onchange="loadOwner()"><option value="">All locations</option></select>
+        </label>
+        <button onclick="loadOwner()">↻ Refresh</button>
+        <button onclick="ownerLogout()">Logout</button>
+      </div>
+      <div id="summary" class="summary"></div>
+      <h3>Kitchen list (total)</h3><div id="kitchen"></div>
+      <h3>Kitchen list by college / area</h3><div id="kitchenByCollege"></div>
+      <h3>Orders</h3><div id="orders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Settings (edit everything)</h2>
+      <label>Orders
+        <select id="mode"><option value="auto">Auto (by timings)</option>
+        <option value="open">Open now</option><option value="closed">Closed now</option></select>
+      </label>
+      <label>Order timings <input id="tOrder"></label>
+      <label>Token timings <input id="tToken"></label>
+      <label>Sunday order timings <input id="tSunday"></label>
+      <label>UPI / pay number <input id="sPayNumber" inputmode="numeric" maxlength="10"></label>
+      <label>UPI QR note <input id="sUpiNote"></label>
+      <h3>Locations (colleges &amp; village areas)</h3>
+      <div id="locEdit"></div>
+      <div class="row">
+        <select id="newLocType"><option>College</option><option>Village area</option><option>Hostel</option><option>Other</option></select>
+        <input id="newLocName" placeholder="New location name">
+        <button onclick="addLocation()">Add location</button>
+      </div>
+      <button class="primary" onclick="saveSettings()">Save settings</button>
+      <p id="settingsMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Menu edit</h2>
+      <div class="row">
+        <input id="newItemName" placeholder="New item name">
+        <input id="newItemCat" placeholder="Category">
+        <input id="newItemPrice" type="number" placeholder="Price" style="max-width:100px">
+        <button onclick="addItem()">Add item</button>
+      </div>
+      <div id="menuEdit"></div>
+    </section>
+  </div>
+</main>
+<footer><p><b>V9 Eat N Joy</b> · Owner dashboard — do not share this link with students.</p></footer>
+<script src="/owner.js"></script>
+</body></html>

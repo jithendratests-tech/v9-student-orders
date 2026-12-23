@@ -260,7 +260,7 @@ const server=http.createServer(async(req,res)=>{
     }
 
     // ---------- Static ----------
-    let file=p==='/'?'/index.html':p;
+    let file=p==='/'?'/index.html':(p==='/owner'||p==='/owner-login'||p==='/owner/')?'/owner.html':p;
     let fp=path.normalize(path.join(PUBLIC_DIR,file)); if(!fs.existsSync(fp)) fp=path.join(__dirname,path.basename(file));
     if(!fp.startsWith(PUBLIC_DIR) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()){
       res.writeHead(404,{'Content-Type':'text/plain'}); return res.end('Not found');

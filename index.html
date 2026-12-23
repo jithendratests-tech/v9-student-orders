@@ -1,37 +1,40 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V9 Eat N Joy — Student Food Orders</title>
+<title>V9 Eat N Joy — Order Biryani, Starters & More</title>
 <meta name="description" content="V9 Eat N Joy multi cuisine restaurant. Students order biryani, starters, curries, noodles and fried rice online and get a token.">
 <link rel="stylesheet" href="/style.css">
 </head><body>
 
+<nav class="topnav">
+  <a class="brand" href="/"><span class="logo">V9</span><span>Eat N Joy</span></a>
+  <div class="navlinks">
+    <a href="#popular">Popular</a><a href="#menuCard">Menu</a><a href="#checkCard">My Order</a>
+    <a class="navcart" href="#payCard">🛒 <span id="navCart">Cart</span></a>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="hero-shade"></div>
   <div class="hero-inner">
-    <div class="brand"><span class="logo">V9</span><span>Eat N Joy</span></div>
+    <p class="hero-kicker">Multi Cuisine Restaurant · Student Food Orders</p>
     <h1>Hot biryani.<br>Zero waiting in line.</h1>
-    <p class="tag">Multi cuisine restaurant &middot; Student food orders</p>
+    <p class="tag">Order from your hostel, pay by UPI, walk in and pick up with your token.</p>
     <p id="openStatus" class="status"></p>
     <p id="timings" class="timings"></p>
-    <div class="hero-cta">
-      <a href="#menuCard" class="cta">Order Food ↓</a>
-      <button class="cta ghost" onclick="showView('owner')">Owner</button>
-    </div>
-    <div class="steps">
-      <span><b>1</b> Pick items</span><span><b>2</b> Pay by UPI QR</span><span><b>3</b> Get token</span>
-    </div>
+    <div class="hero-cta"><a href="#menuCard" class="cta">Order Food ↓</a><a href="#popular" class="cta ghost">See Popular</a></div>
+    <div class="steps"><span><b>1</b> Pick items</span><span><b>2</b> Pay by UPI QR</span><span><b>3</b> Get token</span></div>
   </div>
 </header>
 
-<nav class="tabs">
-  <button id="tabOrder" class="tab active" onclick="showView('order')">🍽 Order Food</button>
-  <button id="tabOwner" class="tab" onclick="showView('owner')">Owner</button>
-</nav>
+<main>
+  <section id="popular" class="section">
+    <div class="sec-head"><h2>🔥 Popular right now</h2><p>Student favourites from the V9 kitchen</p></div>
+    <div id="popularRow" class="popular-row"></div>
+  </section>
 
-<main id="viewOrder">
-  <section class="card">
-    <h2>Your details</h2>
+  <section class="card" id="detailsCard">
+    <h2>📍 Delivery details</h2>
     <div class="grid2">
       <label>Name <input id="name" autocomplete="name" placeholder="Your name"></label>
       <label>Phone (WhatsApp) <input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label>
@@ -42,106 +45,45 @@
     </div>
   </section>
 
-  <section class="card" id="menuCard">
-    <h2>Menu</h2>
-    <p class="sub">Tap <b>+</b> to add. Prices include everything — pay exactly the total shown.</p>
+  <section class="section" id="menuCard">
+    <div class="sec-head"><h2>Explore the menu</h2><p>Tap <b>ADD +</b> to add. Pay exactly the total shown.</p></div>
+    <div class="menu-tools">
+      <input id="search" placeholder="🔍 Search biryani, chicken, paneer..." oninput="renderMenu()">
+    </div>
+    <div id="chips" class="chips"></div>
     <div id="menu"></div>
   </section>
 
-  <section class="card" id="payCard">
-    <h2>Pay &amp; confirm</h2>
-    <div id="cartSummary">No items selected.</div>
-    <p class="total">Total: <span id="total">&#8377;0</span></p>
-    <img src="/upi-qr.png" alt="Restaurant UPI QR code" class="qr">
-    <p id="upiNote" class="center"></p>
-    <p class="center">Pay to number: <b id="payNumber"></b></p>
-    <label>UPI UTR / Reference number after payment
-      <input id="utr" placeholder="e.g. 512345678901" autocomplete="off">
-    </label>
-    <button class="primary big" onclick="placeOrder()">Place Order &amp; Get Token</button>
-    <p id="orderMsg" class="msg"></p>
-    <div id="tokenBox" class="token" hidden></div>
+  <section class="card checkout" id="payCard">
+    <h2>🧾 Checkout</h2>
+    <div id="cartSummary">Your cart is empty. Add something tasty from the menu.</div>
+    <p class="total">To pay: <span id="total">&#8377;0</span></p>
+    <div class="pay-grid">
+      <div><img src="/upi-qr.png" alt="Restaurant UPI QR code" class="qr"><p id="upiNote" class="center"></p>
+      <p class="center">Pay to number: <b id="payNumber"></b></p></div>
+      <div>
+        <label>UPI UTR / Reference number after payment
+          <input id="utr" placeholder="e.g. 512345678901" autocomplete="off">
+        </label>
+        <button class="primary big" onclick="placeOrder()">Place Order &amp; Get Token →</button>
+        <p id="orderMsg" class="msg"></p>
+        <div id="tokenBox" class="token" hidden></div>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Check my order</h2>
+  <section class="card" id="checkCard">
+    <h2>🎟 Check my order</h2>
     <div class="grid2">
       <label>Token number <input id="checkToken" inputmode="numeric"></label>
       <label>Phone <input id="checkPhone" inputmode="numeric" maxlength="10"></label>
     </div>
-    <button onclick="checkOrder()">Check</button>
+    <button class="primary" onclick="checkOrder()">Check status</button>
     <p id="checkMsg" class="msg"></p>
   </section>
 </main>
 
-<main id="viewOwner" hidden>
-  <section class="card" id="loginCard">
-    <h2>Owner login</h2>
-    <label>PIN <input id="pin" type="password" inputmode="numeric" placeholder="Owner PIN"></label>
-    <button class="primary" onclick="ownerLogin()">Login</button>
-    <p id="loginMsg" class="msg"></p>
-  </section>
-
-  <div id="ownerPanel" hidden>
-    <section class="card">
-      <h2>Today orders</h2>
-      <div class="row">
-        <label>Filter by college / area
-          <select id="filterCollege" onchange="loadOwner()"><option value="">All locations</option></select>
-        </label>
-        <button onclick="loadOwner()">Refresh</button>
-      </div>
-      <div id="summary" class="summary"></div>
-      <h3>Kitchen list (total)</h3>
-      <div id="kitchen"></div>
-      <h3>Kitchen list by college / area</h3>
-      <div id="kitchenByCollege"></div>
-      <h3>Orders</h3>
-      <div id="orders"></div>
-    </section>
-
-    <section class="card">
-      <h2>Settings (owner can edit everything)</h2>
-      <label>Orders
-        <select id="mode">
-          <option value="auto">Auto (by timings)</option>
-          <option value="open">Open now</option>
-          <option value="closed">Closed now</option>
-        </select>
-      </label>
-      <label>Order timings <input id="tOrder"></label>
-      <label>Token timings <input id="tToken"></label>
-      <label>Sunday order timings <input id="tSunday"></label>
-      <label>UPI / pay number <input id="sPayNumber" inputmode="numeric" maxlength="10"></label>
-      <label>UPI QR note <input id="sUpiNote"></label>
-      <h3>Locations (colleges &amp; village areas)</h3>
-      <div id="locEdit"></div>
-      <div class="row">
-        <select id="newLocType"><option>College</option><option>Village area</option><option>Hostel</option><option>Other</option></select>
-        <input id="newLocName" placeholder="New location name">
-        <button onclick="addLocation()">Add location</button>
-      </div>
-      <button class="primary" onclick="saveSettings()">Save settings</button>
-      <p id="settingsMsg" class="msg"></p>
-    </section>
-
-    <section class="card">
-      <h2>Menu edit</h2>
-      <div class="row">
-        <input id="newItemName" placeholder="New item name">
-        <input id="newItemCat" placeholder="Category">
-        <input id="newItemPrice" type="number" placeholder="Price" style="max-width:100px">
-        <button onclick="addItem()">Add item</button>
-      </div>
-      <div id="menuEdit"></div>
-    </section>
-  </div>
-</main>
-
-<div id="cartBar" hidden>
-  <span id="cartBarText"></span>
-  <a href="#payCard">Pay &amp; Confirm →</a>
-</div>
+<div id="cartBar" hidden><span id="cartBarText"></span><a href="#payCard">Checkout →</a></div>
 
 <footer>
   <p><b>V9 Eat N Joy</b> · Multi Cuisine Restaurant</p>
