@@ -30,7 +30,7 @@
 <main>
   <section id="popular" class="section">
     <div class="sec-head"><h2>🔥 Popular right now</h2><p>Student favourites from the V9 kitchen</p></div>
-    <div id="popularRow" class="popular-row"></div>
+    <div id="popularRow" class="popular-row"><div class="skel pop-skel"></div><div class="skel pop-skel"></div><div class="skel pop-skel"></div></div>
   </section>
 
   <section class="card" id="detailsCard">
@@ -48,10 +48,10 @@
   <section class="section" id="menuCard">
     <div class="sec-head"><h2>Explore the menu</h2><p>Tap <b>ADD +</b> to add. Pay exactly the total shown.</p></div>
     <div class="menu-tools">
-      <input id="search" placeholder="🔍 Search biryani, chicken, paneer..." oninput="renderMenu()">
+      <input id="search" placeholder="🔍 Search biryani, chicken, paneer..." oninput="renderMenu()"><button id="vegToggle" class="veg-toggle" onclick="toggleVeg()" aria-pressed="false"><span class="dot veg"></span>Veg only</button>
     </div>
     <div id="chips" class="chips"></div>
-    <div id="menu"></div>
+    <div id="menu"><div class="menu-grid"><div class="skel dish-skel"></div><div class="skel dish-skel"></div><div class="skel dish-skel"></div><div class="skel dish-skel"></div></div></div>
   </section>
 
   <section class="card checkout" id="payCard">
@@ -83,7 +83,8 @@
   </section>
 </main>
 
-<div id="cartBar" hidden><span id="cartBarText"></span><a href="#payCard">Checkout →</a></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="cartBar" class="cart-hidden"><span id="cartBarText"></span><a href="#payCard">Checkout →</a></div>
 
 <footer>
   <p><b>V9 Eat N Joy</b> · Multi Cuisine Restaurant</p>

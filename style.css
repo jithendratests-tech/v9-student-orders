@@ -123,3 +123,49 @@ main{max-width:1100px}
  .pay-grid{grid-template-columns:1fr}
  .chips{top:55px}
 }
+
+/* Small Zomato-like polish: smooth, clean, simple */
+@keyframes heroUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.02)}100%{transform:translateY(0)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.hero{background-size:cover}
+.hero-inner>*{animation:heroUp .7s cubic-bezier(.2,.8,.25,1) both}
+.hero-inner>*:nth-child(2){animation-delay:.08s}.hero-inner>*:nth-child(3){animation-delay:.16s}
+.hero-inner>*:nth-child(4){animation-delay:.24s}.hero-inner>*:nth-child(5){animation-delay:.3s}
+.hero-inner>*:nth-child(6){animation-delay:.38s}.hero-inner>*:nth-child(7){animation-delay:.46s}
+.cta,.addbtn,.chip,.qty button,button.primary{transition:transform .16s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.cta:hover,.addbtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(194,65,12,.28)}
+.cta:active,.addbtn:active,.chip:active,.qty button:active{transform:scale(.94)}
+.pop-card,.dish{position:relative;animation:fadeUp .5s ease both;transition:transform .22s ease,box-shadow .22s ease}
+.pop-card:hover,.dish:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(120,60,10,.16)}
+.pop-card img,.dish img{transition:transform .45s ease}
+.pop-card:hover img,.dish:hover img{transform:scale(1.06)}
+.pop-card{overflow:hidden}.dish{overflow:hidden}
+.best-tag{position:absolute;top:10px;left:10px;background:#f59e0b;color:#231300;font-size:12px;font-weight:900;padding:4px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.pr{font-size:19px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.pop-row .pr,.dish-row .pr{background:#fff4e8;border-radius:8px;padding:3px 8px}
+.chip{transition:all .2s ease}
+.chip.active{transform:scale(1.05);box-shadow:0 6px 16px rgba(28,20,16,.25)}
+.menu-tools{display:flex;gap:10px;align-items:center}
+.menu-tools input{flex:1}
+.veg-toggle{flex:0 0 auto;border-radius:999px;background:#fff;border:1.5px solid #bfe3cd;color:#0f8a3d}
+.veg-toggle.active{background:#0f8a3d;color:#fff;border-color:#0f8a3d}
+.veg-toggle.active .dot{border-color:#fff}.veg-toggle.active .dot:after{background:#fff}
+.just-added{animation:popIn .38s ease both;outline:2px solid var(--gold)}
+#cartBar{transition:transform .38s cubic-bezier(.2,.9,.3,1.2),opacity .25s ease}
+#cartBar.cart-hidden{transform:translateY(130%);opacity:0;pointer-events:none}
+#cartBar.bump{animation:bump .38s ease}
+#toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,16px);z-index:60;background:#14532d;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .28s ease;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.skel{border-radius:18px;background:linear-gradient(100deg,#f3e4d3 40%,#fff6ec 50%,#f3e4d3 60%);background-size:200% 100%;animation:shimmer 1.2s infinite linear}
+.pop-skel{flex:0 0 220px;height:210px}.dish-skel{height:230px}
+.card{animation:fadeUp .55s ease both}
+input,select{transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus{box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+@media(max-width:700px){.pr{font-size:17px}.veg-toggle{padding:10px 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
