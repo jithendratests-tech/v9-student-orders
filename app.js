@@ -32,9 +32,12 @@ async function loadMenu(){
   f.value=cur;
   renderMenu();
 }
+const CAT_IMG={'Starters':'/img/starters.webp','Curries':'/img/curries.webp','Noodles':'/img/noodles.webp','Biryani':'/img/biryani.webp','Fried Rice':'/img/fried-rice.webp'};
 function renderMenu(){
   const cats=[...new Set(MENU.map(m=>m.category))];
-  $('menu').innerHTML=cats.map(c=>`<div class="cat">${esc(c)}</div>`+
+  $('menu').innerHTML=cats.map(c=>(CAT_IMG[c]
+    ?`<div class="cat-banner"><img src="${CAT_IMG[c]}" alt="${esc(c)}" loading="lazy"><div class="cat-title">${esc(c)}</div></div>`
+    :`<div class="cat">${esc(c)}</div>`)+
     MENU.filter(m=>m.category===c).map(m=>`
     <div class="item ${m.soldOut?'soldout':''}">
       <div class="nm">${esc(m.name)}${m.soldOut?' <b>(Sold out)</b>':''}</div>
@@ -42,7 +45,7 @@ function renderMenu(){
       <div class="qty">
         <button ${m.soldOut?'disabled':''} onclick="chg(${m.id},-1)">−</button>
         <span>${CART[m.id]||0}</span>
-        <button ${m.soldOut?'disabled':''} onclick="chg(${m.id},1)">+</button>
+        <button class="add" ${m.soldOut?'disabled':''} onclick="chg(${m.id},1)">+</button>
       </div>
     </div>`).join('')).join('');
   renderCart();
@@ -55,6 +58,9 @@ function renderCart(){
   $('cartSummary').innerHTML=items.length?items.map(it=>{const m=MENU.find(x=>x.id===it.id);
     return `${esc(m.name)} × ${it.qty} = <b>${rs(m.price*it.qty)}</b>`;}).join('<br>'):'No items selected.';
   $('total').textContent=rs(cartTotal());
+  const count=items.reduce((s,i)=>s+i.qty,0);
+  $('cartBar').hidden=!count;
+  if(count) $('cartBarText').textContent=count+' item'+(count>1?'s':'')+' · '+rs(cartTotal());
 }
 async function placeOrder(){
   $('orderMsg').textContent='Placing order...';

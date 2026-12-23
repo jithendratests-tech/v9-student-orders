@@ -113,7 +113,7 @@ function readBody(req){
   });
 }
 
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon'};
 
 const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://x');
@@ -261,7 +261,7 @@ const server=http.createServer(async(req,res)=>{
 
     // ---------- Static ----------
     let file=p==='/'?'/index.html':p;
-    const fp=path.normalize(path.join(PUBLIC_DIR,file));
+    let fp=path.normalize(path.join(PUBLIC_DIR,file)); if(!fs.existsSync(fp)) fp=path.join(__dirname,path.basename(file));
     if(!fp.startsWith(PUBLIC_DIR) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()){
       res.writeHead(404,{'Content-Type':'text/plain'}); return res.end('Not found');
     }
