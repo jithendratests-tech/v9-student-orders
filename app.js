@@ -42,14 +42,13 @@ function qtyBtn(m){
 }
 function card(m,cls=''){
  return `<article class="dish ${cls} ${m.soldOut?'soldout':''}">
-  <div class="photo"><img src="${dishImg(m)}" alt="${esc(m.name)}" loading="lazy">
-  <span class="dot ${isVeg(m.name)?'veg':'nonveg'}"></span>${qtyBtn(m)}</div>
-  <div class="info"><b>${esc(m.name)}</b><span class="pr">${rs(m.price)}</span></div></article>`;
+  <div class="photo"><img src="${dishImg(m)}" alt="${esc(m.name)}" loading="lazy"></div>
+  <div class="info"><div class="name-row"><span class="dot ${isVeg(m.name)?'veg':'nonveg'}"></span><b>${esc(m.name)}</b></div>
+  <div class="price-row"><span class="pr">${rs(m.price)}</span>${qtyBtn(m)}</div></div></article>`;
 }
 function renderCats(){
  const cats=['All',...new Set(MENU.map(m=>m.category))];
- $('catCircles').innerHTML=cats.map(c=>`<button class="cat ${c===ACTIVE_CAT?'active':''}" onclick="setCat('${esc(c)}')">
- <img src="${CAT_IMG[c]||CAT_IMG.All}" alt=""><span>${esc(c)}</span></button>`).join('');
+ $('catTabs').innerHTML=cats.map(c=>`<button class="tab ${c===ACTIVE_CAT?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join('');
 }
 function setCat(c){ACTIVE_CAT=c;renderCats();renderMenu();$('menu').scrollIntoView({behavior:'smooth',block:'start'});}
 function renderPopular(){
@@ -61,7 +60,7 @@ function renderMenu(){
  let html='';
  for(const c of cats){
   const items=MENU.filter(m=>m.category===c&&(!q||m.name.toLowerCase().includes(q))&&(!VEG_ONLY||isVeg(m.name)));
-  if(items.length)html+=`<section><h2>${esc(c)}</h2><div class="grid">${items.map(m=>card(m)).join('')}</div></section>`;
+  if(items.length)html+=`<section class="menu-sec"><h2 class="sec-title">${esc(c)}</h2><div class="grid">${items.map(m=>card(m)).join('')}</div></section>`;
  }
  $('menu').innerHTML=html||'<p class="empty">No dish found</p>';
  renderCart();
@@ -81,6 +80,7 @@ function renderCart(){
  $('total').textContent=rs(cartTotal());
  $('cartBar').classList.toggle('cart-hidden',!count);
  if(count)$('cartBarText').textContent=count+' item'+(count>1?'s':'')+' · '+rs(cartTotal());
+ $('topCart').textContent=count?count+' · '+rs(cartTotal()):'Cart';
 }
 async function placeOrder(){
  $('orderMsg').textContent='Placing…';

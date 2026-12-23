@@ -1,40 +1,48 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V9 Eat N Joy</title>
+<title>V9 Eat N Joy — Order Online</title>
 <link rel="stylesheet" href="/style.css">
 </head><body>
-<header class="top">
-  <div class="brand"><span class="logo">V9</span><div><b>Eat N Joy</b><small id="openStatus"></small></div></div>
-  <button class="myorder" onclick="toggleCheck()">🎟 My Order</button>
+<header class="topbar">
+  <div class="wrap top-in">
+    <div class="brand"><span class="logo">V9</span><div><b>Eat N Joy</b><small id="openStatus"></small></div></div>
+    <div class="top-actions">
+      <button class="ghost" onclick="toggleCheck()">🎟 My Order</button>
+      <button class="cart-top" onclick="openCheckout()">🛒 <span id="topCart">Cart</span></button>
+    </div>
+  </div>
+  <nav id="catTabs" class="wrap tabs"></nav>
 </header>
 
-<section class="hero">
-  <img src="/img/hero-biryani.webp" alt="Chicken biryani">
-  <div class="hero-txt"><h1>Hot &amp; Fresh 🔥</h1><p id="timings"></p></div>
+<section class="offer-strip">
+  <div class="wrap offer-in">
+    <div><h1>Hot Biryani. Zero Waiting. 🔥</h1><p id="timings"></p></div>
+    <img src="/img/hero-biryani.webp" alt="Chicken biryani">
+  </div>
 </section>
 
-<div class="searchbar"><input id="search" placeholder="🔍  Search biryani, chicken, paneer…" oninput="renderMenu()">
-<button id="vegToggle" onclick="toggleVeg()">🟢 Veg</button></div>
+<div class="wrap tools">
+  <input id="search" placeholder="🔍 Search your favourite dish…" oninput="renderMenu()">
+  <button id="vegToggle" onclick="toggleVeg()">🟢 Veg Only</button>
+</div>
 
-<nav id="catCircles" class="cats"></nav>
+<section class="wrap"><h2 class="sec-title">⭐ Most Popular</h2><div id="popularRow" class="carousel"></div></section>
 
-<section><h2>⭐ Popular</h2><div id="popularRow" class="carousel"></div></section>
+<main id="menu" class="wrap"></main>
 
-<main id="menu"></main>
-
-<section id="checkCard" class="sheet" hidden>
+<section id="checkCard" class="wrap sheet" hidden>
   <h2>🎟 My Order</h2>
   <input id="checkToken" inputmode="numeric" placeholder="Token number">
   <input id="checkPhone" inputmode="numeric" maxlength="10" placeholder="Phone number">
-  <button class="primary" onclick="checkOrder()">Check</button>
+  <button class="primary" onclick="checkOrder()">Check Order</button>
   <p id="checkMsg" class="msg"></p>
 </section>
 
 <div id="checkout" class="overlay" hidden>
  <div class="sheet checkout-sheet">
   <button class="close" onclick="closeCheckout()">✕</button>
-  <h2>Your Order</h2>
+  <h2>Checkout</h2>
   <div id="cartSummary"></div>
   <p class="total">Total <span id="total">₹0</span></p>
   <input id="name" placeholder="Your name" autocomplete="name">
@@ -51,6 +59,6 @@
 </div>
 
 <div id="toast"></div>
-<button id="cartBar" class="cart-hidden" onclick="openCheckout()"><span id="cartBarText"></span><b>View Cart →</b></button>
+<button id="cartBar" class="cart-hidden" onclick="openCheckout()"><span id="cartBarText"></span><b>Checkout →</b></button>
 <script src="/app.js"></script>
 </body></html>
